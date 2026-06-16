@@ -11,6 +11,8 @@ import DashboardPage from "@/pages/dashboard";
 import ThreatsPage from "@/pages/threats";
 import DigestPage from "@/pages/digest";
 import PricingPage from "@/pages/pricing";
+import AboutPage from "@/pages/about";
+import ContactPage from "@/pages/contact";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +26,8 @@ function Router() {
         <Route path="/threats" component={ThreatsPage} />
         <Route path="/digest" component={DigestPage} />
         <Route path="/pricing" component={PricingPage} />
+        <Route path="/about" component={AboutPage} />
+        <Route path="/contact" component={ContactPage} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
