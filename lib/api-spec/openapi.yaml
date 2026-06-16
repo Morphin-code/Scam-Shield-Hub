@@ -1,22 +1,31 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: ScamShield API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: scans
+    description: Message scam scanning
+  - name: stats
+    description: User and family statistics
+  - name: threats
+    description: Public threat intelligence
+  - name: digest
+    description: Family digest
+  - name: pricing
+    description: Pricing plans
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +33,300 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /scans:
+    get:
+      operationId: listScans
+      tags: [scans]
+      summary: List all scans
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: List of scans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Scan"
+    post:
+      operationId: createScan
+      tags: [scans]
+      summary: Submit a message for scam analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScanInput"
+      responses:
+        "201":
+          description: Scan result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scan"
+
+  /scans/{id}:
+    get:
+      operationId: getScan
+      tags: [scans]
+      summary: Get a specific scan
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Scan detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scan"
+        "404":
+          description: Not found
+
+  /stats:
+    get:
+      operationId: getStats
+      tags: [stats]
+      summary: Get user dashboard stats
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Stats"
+
+  /threats:
+    get:
+      operationId: listThreats
+      tags: [threats]
+      summary: Get public scam threat map data
+      responses:
+        "200":
+          description: Threat list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Threat"
+
+  /digest:
+    get:
+      operationId: getDigest
+      tags: [digest]
+      summary: Get the weekly family digest summary
+      responses:
+        "200":
+          description: Weekly digest
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Digest"
+
+  /pricing:
+    get:
+      operationId: listPricing
+      tags: [pricing]
+      summary: Get all pricing plans
+      responses:
+        "200":
+          description: Pricing plans
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PricingPlan"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    ScanInput:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          minLength: 1
+        phoneNumber:
+          type: ["string", "null"]
+        familyMemberName:
+          type: ["string", "null"]
+
+    Scan:
+      type: object
+      required: [id, message, scamScore, verdict, category, createdAt]
+      properties:
+        id:
+          type: integer
+        message:
+          type: string
+        phoneNumber:
+          type: ["string", "null"]
+        familyMemberName:
+          type: ["string", "null"]
+        scamScore:
+          type: integer
+          description: 0-100 scam probability score
+        verdict:
+          type: string
+          enum: [safe, suspicious, scam]
+        category:
+          type: string
+          description: Scam category e.g. KYC, UPI, Lottery, Phishing, Aadhaar, Other
+        explanation:
+          type: ["string", "null"]
+        isReportedToCertIn:
+          type: boolean
+        rupeesAtRisk:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    Stats:
+      type: object
+      required: [totalScans, scamsBlocked, safeMessages, rupeesProtected, scamStreakDays, familyNumbers, weeklyScans, scamsByCategory]
+      properties:
+        totalScans:
+          type: integer
+        scamsBlocked:
+          type: integer
+        safeMessages:
+          type: integer
+        rupeesProtected:
+          type: integer
+        scamStreakDays:
+          type: integer
+        familyNumbers:
+          type: integer
+        weeklyScans:
+          type: integer
+        scamsByCategory:
+          type: array
+          items:
+            $ref: "#/components/schemas/CategoryCount"
+
+    CategoryCount:
+      type: object
+      required: [category, count]
+      properties:
+        category:
+          type: string
+        count:
+          type: integer
+
+    Threat:
+      type: object
+      required: [id, city, state, scamType, reportCount, lastReported, riskLevel]
+      properties:
+        id:
+          type: integer
+        city:
+          type: string
+        state:
+          type: string
+        scamType:
+          type: string
+        reportCount:
+          type: integer
+        lastReported:
+          type: string
+          format: date-time
+        riskLevel:
+          type: string
+          enum: [low, medium, high, critical]
+
+    Digest:
+      type: object
+      required: [weekStart, weekEnd, totalFamilyScans, scamsBlocked, rupeesProtected, topScamType, familyMembers, recentScams]
+      properties:
+        weekStart:
+          type: string
+          format: date
+        weekEnd:
+          type: string
+          format: date
+        totalFamilyScans:
+          type: integer
+        scamsBlocked:
+          type: integer
+        rupeesProtected:
+          type: integer
+        topScamType:
+          type: string
+        familyMembers:
+          type: array
+          items:
+            $ref: "#/components/schemas/FamilyMemberSummary"
+        recentScams:
+          type: array
+          items:
+            $ref: "#/components/schemas/Scan"
+
+    FamilyMemberSummary:
+      type: object
+      required: [name, phoneNumber, scansThisWeek, scamsBlocked]
+      properties:
+        name:
+          type: string
+        phoneNumber:
+          type: string
+        scansThisWeek:
+          type: integer
+        scamsBlocked:
+          type: integer
+
+    PricingPlan:
+      type: object
+      required: [id, name, tier, price, billingCycle, features, isPopular]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        tier:
+          type: string
+          enum: [consumer, b2b]
+        price:
+          type: ["number", "null"]
+        billingCycle:
+          type: string
+          enum: [monthly, yearly, per_query, per_subscriber]
+        currency:
+          type: string
+          default: INR
+        scansPerMonth:
+          type: ["integer", "null"]
+        numbersIncluded:
+          type: ["integer", "null"]
+        features:
+          type: array
+          items:
+            type: string
+        isPopular:
+          type: boolean
+        priceNote:
+          type: ["string", "null"]
