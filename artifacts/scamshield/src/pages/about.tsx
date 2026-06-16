@@ -6,28 +6,32 @@ import { Button } from "@/components/ui/button";
 
 const TEAM = [
   {
-    name: "Arjun Mehta",
-    role: "Co-Founder & CEO",
-    bio: "Former cybersecurity analyst at CERT-In. 6 years combating digital fraud across Indian financial institutions. Built the initial scam taxonomy from 1,000+ real Indian scam messages.",
-    initials: "AM",
+    name: "Yash Tripathi",
+    role: "Founder & Chief Executive Officer",
+    bio: "Yash Tripathi is a third-year BMS student at IIM Sirmaur with a strong interest in entrepreneurship, business development, and innovation. As the Founder of Team Cyanide, he leads the organization's vision, strategy, and growth initiatives — bringing together technology, business, and execution to build impactful solutions.",
+    initials: "YT",
+    color: "from-amber-400 to-orange-400",
   },
   {
-    name: "Priya Sharma",
-    role: "Co-Founder & CTO",
-    bio: "ML engineer with expertise in NLP and open-source LLMs. Fine-tuned 8B and 16B parameter models on India-specific fraud datasets. Previously at a leading Indian fintech.",
-    initials: "PS",
+    name: "Rehan Dutt",
+    role: "Co-Founder & Strategy Lead",
+    bio: "Rehan Dutt is a third-year BMS student at IIM Sirmaur with interests in finance, technology, and business strategy. He currently works as a Financial Due Diligence Intern at EY, supporting market research, transaction analysis, and business evaluation. His passion lies in how capital, technology, and innovation shape businesses and create long-term value.",
+    initials: "RD",
+    color: "from-blue-400 to-cyan-400",
   },
   {
-    name: "Rohan Gupta",
-    role: "Co-Founder & CPO",
-    bio: "Product strategist focused on zero-friction UX for first-time internet users. Designed the Family Shield flow — child sets up once, parent just forwards. B-school dropout, startup native.",
-    initials: "RG",
+    name: "Dev",
+    role: "Co-Founder & Lead Developer",
+    bio: "Dev is pursuing a B.Tech in Chemical Engineering at IIT BHU. Despite his engineering specialization, he possesses exceptional software development skills and plays a key role in the company's technical execution. With a strong problem-solving mindset, he leads the development of scalable and efficient technology solutions.",
+    initials: "DV",
+    color: "from-violet-400 to-purple-400",
   },
   {
-    name: "Kavita Nair",
-    role: "Head of Partnerships",
-    bio: "10 years in telecom and banking partnerships. Leads enterprise and B2B relationships with banks, NBFCs, and telcos. Driving the CERT-In regulatory pipeline.",
-    initials: "KN",
+    name: "Tupur Mishra",
+    role: "Marketing & Executive Head",
+    bio: "Tupur Mishra is a third-year BMS student at IIM Sirmaur. She leads the company's marketing, communications, and executive operations. Known for her strong presentation skills, research capabilities, and strategic thinking, she plays a critical role in brand development, market positioning, and organizational execution.",
+    initials: "TM",
+    color: "from-rose-400 to-pink-400",
   },
 ];
 
@@ -190,13 +194,13 @@ export default function AboutPage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Team Cyanide</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              A multidisciplinary team of cybersecurity, ML, product, and partnerships experts — united by a shared belief that every Indian family deserves digital safety.
+              A multidisciplinary team of business strategists, developers, and marketers — united by a shared belief that every Indian family deserves digital safety.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {TEAM.map((member, i) => (
-              <div key={i} className="bg-background rounded-2xl p-6 border border-border flex gap-5">
-                <div className="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center text-lg font-bold shrink-0">
+              <div key={i} className="bg-background rounded-2xl p-6 border border-border flex gap-5 hover:shadow-md transition-shadow">
+                <div className={`w-14 h-14 rounded-full bg-gradient-to-br ${member.color} text-white flex items-center justify-center text-lg font-bold shrink-0 shadow-sm`}>
                   {member.initials}
                 </div>
                 <div>
@@ -292,7 +296,7 @@ export default function AboutPage() {
             Rs.189/month vs. Rs.2,34,000 average scam loss. The math speaks for itself.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/scan">
+            <Link href="/scanner">
               <Button size="lg" className="h-12 px-8">Scan a Message Free</Button>
             </Link>
             <Link href="/pricing">

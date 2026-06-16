@@ -1,0 +1,49 @@
+# Website Redesign & Content Update Requirements
+
+## Design & UI Improvements
+
+* Redesign the Sign Up and Sign In pages using only the information provided in the reference screenshots. Do not add any additional fields or content.
+* Ensure the website is fully responsive and optimized across all screen sizes, aspect ratios, and devices.
+* Maintain a consistent color palette and visual identity throughout the platform.
+* Align the Sign Up, Sign In, and all internal pages with the design language and theme of the Home Page.
+* Ensure all Call-To-Action (CTA) buttons are properly linked, functional, and provide a seamless user experience.
+* Redesign the "Ready to Secure Your Family" section using a more modern and engaging color scheme while maintaining consistency with the website's overall branding. A design approach similar to the preceding content block is preferred.
+* Improve spacing, typography, alignment, and visual hierarchy across the entire website to create a more polished and professional appearance.
+
+---
+
+# About Us
+
+## Team Cyanide
+
+### Yash Tripathi
+
+**Founder & Chief Executive Officer**
+
+Yash Tripathi is a third-year Bachelor of Management Studies (BMS) student at IIM Sirmaur with a strong interest in entrepreneurship, business development, and innovation. As the Founder of Team Cyanide, he leads the organization's vision, strategy, and growth initiatives, bringing together technology, business, and execution to build impactful solutions.
+
+---
+
+### Rehan Dutt
+
+**Co-Founder & Strategy Lead**
+
+Rehan Dutt is a third-year Bachelor of Management Studies (BMS) student at IIM Sirmaur with interests in finance, technology, and business strategy. He currently works as a Financial Due Diligence Intern at EY, supporting market research, transaction analysis, and business evaluation across industries.
+
+His passion lies in understanding how capital, technology, and innovation shape businesses and create long-term value. Through his strategic mindset and analytical approach, he contributes to the company's growth and decision-making processes.
+
+---
+
+### Dev
+
+**Co-Founder & Lead Developer**
+
+Dev is currently pursuing a B.Tech in Chemical Engineering at IIT BHU. Despite his engineering specialization, he possesses exceptional software development skills and plays a key role in the company's technical execution. With a strong problem-solving mindset and expertise in programming, he leads the development of scalable and efficient technology solutions.
+
+---
+
+### Tupur Mishra
+
+**Marketing & Executive Head**
+
+Tupur Mishra is a third-year Bachelor of Management Studies (BMS) student at IIM Sirmaur. She leads the company's marketing, communications, and executive operations. Known for her strong presentation skills, research capabilities, and strategic thinking, she plays a critical role in brand development, market positioning, and organizational execution. Her ability to connect insights, ideas, and opportunities enables the team to make informed and impactful decisions.
