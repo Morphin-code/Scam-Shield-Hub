@@ -7,6 +7,7 @@ import threatsRouter from "./threats";
 import digestRouter from "./digest";
 import pricingRouter from "./pricing";
 import contactRouter from "./contact";
+import adminRouter from "./admin";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use(threatsRouter);
 router.use(digestRouter);
 router.use(pricingRouter);
 router.use(contactRouter);
+router.use(adminRouter);
 
 export default router;

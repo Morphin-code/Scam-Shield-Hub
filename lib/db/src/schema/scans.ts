@@ -4,6 +4,7 @@ import { z } from "zod/v4";
 
 export const scansTable = pgTable("scans", {
   id: serial("id").primaryKey(),
+  userId: text("user_id"),
   message: text("message").notNull(),
   phoneNumber: text("phone_number"),
   familyMemberName: text("family_member_name"),

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Shield, ShieldAlert, LayoutDashboard, Map, Newspaper, CreditCard, Info, Mail, LogIn, LogOut, Menu, X, User } from "lucide-react";
+import { Shield, ShieldAlert, LayoutDashboard, Map, Newspaper, CreditCard, Info, Mail, LogIn, LogOut, Menu, X, User, History, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@workspace/replit-auth-web";
 import { useState } from "react";
@@ -11,7 +11,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const mainLinks = [
-    { href: "/scan", label: "Scanner", icon: ShieldAlert },
+    { href: "/scanner", label: "Scanner", icon: ShieldAlert },
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/threats", label: "Threat Map", icon: Map },
     { href: "/digest", label: "Weekly Digest", icon: Newspaper },
@@ -23,7 +23,12 @@ export function Navbar() {
     { href: "/contact", label: "Contact", icon: Mail },
   ];
 
-  const allLinks = [...mainLinks, ...secondaryLinks];
+  const userLinks = isAuthenticated ? [
+    { href: "/history", label: "My History", icon: History },
+    { href: "/admin", label: "Admin Portal", icon: Settings },
+  ] : [];
+
+  const allLinks = [...mainLinks, ...secondaryLinks, ...userLinks];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -37,7 +42,7 @@ export function Navbar() {
         <nav className="hidden lg:flex items-center gap-5">
           {mainLinks.map((link) => {
             const Icon = link.icon;
-            const isActive = location === link.href;
+            const isActive = location === link.href || (link.href === "/scanner" && location === "/scan");
             return (
               <Link
                 key={link.href}
@@ -77,9 +82,30 @@ export function Navbar() {
 
           {!isLoading && (
             isAuthenticated ? (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <Link
+                  href="/history"
+                  className={cn(
+                    "flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary",
+                    location === "/history" ? "text-primary" : "text-muted-foreground"
+                  )}
+                >
+                  <History className="h-4 w-4" />
+                  History
+                </Link>
+                <Link
+                  href="/admin"
+                  className={cn(
+                    "flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary",
+                    location === "/admin" ? "text-primary" : "text-muted-foreground"
+                  )}
+                >
+                  <Settings className="h-4 w-4" />
+                  Admin
+                </Link>
+                <span className="w-px h-5 bg-border" />
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
                     {user?.profileImageUrl ? (
                       <img src={user.profileImageUrl} alt="" className="w-7 h-7 rounded-full object-cover" />
                     ) : (
@@ -140,8 +166,12 @@ export function Navbar() {
                 isAuthenticated ? (
                   <div className="flex items-center justify-between px-3">
                     <div className="flex items-center gap-2 text-sm">
-                      <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
-                        <User className="w-4 h-4 text-primary" />
+                      <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
+                        {user?.profileImageUrl ? (
+                          <img src={user.profileImageUrl} alt="" className="w-7 h-7 rounded-full object-cover" />
+                        ) : (
+                          <User className="w-4 h-4 text-primary" />
+                        )}
                       </div>
                       <span className="font-medium">{user?.firstName || "User"}</span>
                     </div>

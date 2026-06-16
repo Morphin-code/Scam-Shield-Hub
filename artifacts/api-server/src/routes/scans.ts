@@ -6,8 +6,6 @@ import { CreateScanBody, ListScansQueryParams } from "@workspace/api-zod";
 
 const router = Router();
 
-const SCAM_CATEGORIES = ["KYC Fraud", "UPI Scam", "Lottery Scam", "Phishing", "Aadhaar Fraud", "Investment Fraud", "Other"];
-
 function analyzeMessage(message: string): {
   scamScore: number;
   verdict: "safe" | "suspicious" | "scam";
@@ -64,20 +62,23 @@ function analyzeMessage(message: string): {
   const isReportedToCertIn = score >= 95;
   const rupeesAtRisk = verdict === "scam" ? Math.floor(Math.random() * 50000) + 5000 : null;
 
-  return {
-    scamScore: score,
-    verdict,
-    category,
-    explanation: explanations[category] || explanations["Other"],
-    isReportedToCertIn,
-    rupeesAtRisk,
-  };
+  return { scamScore: score, verdict, category, explanation: explanations[category] || explanations["Other"], isReportedToCertIn, rupeesAtRisk };
 }
 
 router.get("/scans", async (req, res) => {
   const parsed = ListScansQueryParams.safeParse(req.query);
   const limit = parsed.success ? (parsed.data.limit ?? 20) : 20;
   const offset = parsed.success ? (parsed.data.offset ?? 0) : 0;
+
+  // If authenticated, filter to user's own scans
+  if (req.isAuthenticated()) {
+    const scans = await db.select().from(scansTable)
+      .where(eq(scansTable.userId, req.user.id))
+      .orderBy(desc(scansTable.createdAt))
+      .limit(limit).offset(offset);
+    res.json(scans.map(s => ({ ...s, createdAt: s.createdAt.toISOString() })));
+    return;
+  }
 
   const scans = await db.select().from(scansTable).orderBy(desc(scansTable.createdAt)).limit(limit).offset(offset);
   res.json(scans.map(s => ({ ...s, createdAt: s.createdAt.toISOString() })));
@@ -92,8 +93,10 @@ router.post("/scans", async (req, res) => {
 
   const { message, phoneNumber, familyMemberName } = parsed.data;
   const analysis = analyzeMessage(message);
+  const userId = req.isAuthenticated() ? req.user.id : null;
 
   const [scan] = await db.insert(scansTable).values({
+    userId,
     message,
     phoneNumber: phoneNumber ?? null,
     familyMemberName: familyMemberName ?? null,
@@ -105,17 +108,9 @@ router.post("/scans", async (req, res) => {
 
 router.get("/scans/:id", async (req, res) => {
   const id = parseInt(req.params.id);
-  if (isNaN(id)) {
-    res.status(400).json({ error: "Invalid ID" });
-    return;
-  }
-
+  if (isNaN(id)) { res.status(400).json({ error: "Invalid ID" }); return; }
   const [scan] = await db.select().from(scansTable).where(eq(scansTable.id, id));
-  if (!scan) {
-    res.status(404).json({ error: "Not found" });
-    return;
-  }
-
+  if (!scan) { res.status(404).json({ error: "Not found" }); return; }
   res.json({ ...scan, createdAt: scan.createdAt.toISOString() });
 });
 

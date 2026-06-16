@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { db, contactSubmissionsTable } from "@workspace/db";
 import { z } from "zod";
 
 const router = Router();
@@ -16,6 +17,14 @@ router.post("/contact", async (req, res) => {
     res.status(400).json({ error: "Invalid request body" });
     return;
   }
+
+  await db.insert(contactSubmissionsTable).values({
+    name: parsed.data.name,
+    email: parsed.data.email,
+    subject: parsed.data.subject,
+    message: parsed.data.message,
+    status: "new",
+  });
 
   res.status(201).json({ success: true, message: "Thank you for reaching out. We will get back to you within 24 hours." });
 });
